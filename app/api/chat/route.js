@@ -1,16 +1,13 @@
 import { OpenRouter } from '@openrouter/sdk';
 import { NextResponse } from 'next/server';
 
-
 const openrouter = new OpenRouter({
     apiKey: process.env.OPENROUTER_API_KEY,
 });
 
-
 export async function POST(request) {
     try {
         const { messages } = await request.json();
-
 
         if (!messages || !Array.isArray(messages)) {
             return NextResponse.json(
@@ -18,7 +15,6 @@ export async function POST(request) {
                 { status: 400 }
             );
         }
-
 
         // Call DeepSeek R1 API through OpenRouter
         const completion = await openrouter.chat.send({
@@ -28,14 +24,12 @@ export async function POST(request) {
             max_tokens: 2000,
         });
 
-
         const reply = completion.choices[0].message;
 
         return NextResponse.json({
             message: reply,
             usage: completion.usage
         });
-
 
     } catch (error) {
         console.error('Error calling DeepSeek:', error);
